@@ -38,12 +38,8 @@ class ApiFeatures{
         let querystring = JSON.stringify(queryObj);
         querystring = querystring.replace(/\b(gte|lte|lt|gt)\b/g, (match) => `$${match}`)
 
-        console.log(`QueryString: ${querystring}`);
         const parsed = JSON.parse(querystring);
-
-        console.log(`Parsed: ${parsed}`);
         this.query = this.query.find(parsed);   
-        console.log(this.query);
         return this;
     }
 
